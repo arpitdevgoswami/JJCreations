@@ -1,0 +1,1897 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JJ Creation — Wedding & Event Photography</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap"
+    rel="stylesheet" />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-darkest: #0d0b09;
+      --bg-dark: #131109;
+      --bg-mid: #1a1612;
+      --bg-warm: #221c16;
+      --bg-card: #1e1914;
+      --charcoal: #0d0b09;
+      --gold: #c4a96a;
+      --gold-light: #e8d5a3;
+      --gold-dim: #7a6440;
+      --blush: #c49880;
+      --sage: #6a8a6c;
+      --text-light: #e8e0d5;
+      --text-muted: #8a7e72;
+      --text-dim: #5a5248;
+      /* aliases for backward compat */
+      --cream: #1a1612;
+      --ivory: #131109;
+      --warm-brown: #c4a96a;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg-darkest);
+      color: var(--text-light);
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* Custom Cursor */
+    .cursor {
+      width: 10px;
+      height: 10px;
+      background: var(--gold);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: transform 0.1s ease, width 0.3s ease, height 0.3s ease, background 0.3s ease;
+    }
+
+    .cursor-ring {
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: transform 0.15s ease, width 0.3s ease, height 0.3s ease, opacity 0.3s ease;
+      opacity: 0.6;
+    }
+
+    body:hover .cursor {
+      opacity: 1;
+    }
+
+    /* Nav */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 28px 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      mix-blend-mode: normal;
+      transition: background 0.5s ease, padding 0.4s ease;
+    }
+
+    nav.scrolled {
+      background: rgba(13, 11, 9, 0.97);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 18px 60px;
+      border-bottom: 1px solid rgba(196, 169, 106, 0.15);
+    }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 300;
+      letter-spacing: 0.12em;
+      color: var(--gold-light);
+      text-decoration: none;
+      transition: color 0.4s;
+    }
+
+    nav.scrolled .nav-logo {
+      color: var(--gold-light);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 40px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(250, 247, 242, 0.85);
+      text-decoration: none;
+      transition: color 0.3s, opacity 0.3s;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -3px;
+      left: 0;
+      right: 100%;
+      height: 1px;
+      background: var(--gold);
+      transition: right 0.3s ease;
+    }
+
+    .nav-links a:hover::after {
+      right: 0;
+    }
+
+    nav.scrolled .nav-links a {
+      color: var(--text-muted);
+    }
+
+    .nav-cta {
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 10px 24px;
+      border: 1px solid rgba(196, 169, 106, 0.45);
+      color: var(--gold-light);
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+
+    .nav-cta:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--bg-darkest);
+    }
+
+    nav.scrolled .nav-cta {
+      border-color: var(--gold);
+      color: var(--gold-light);
+    }
+
+    nav.scrolled .nav-cta:hover {
+      background: var(--gold);
+      color: var(--bg-darkest);
+    }
+
+    /* Hero */
+    .hero {
+      height: 100vh;
+      min-height: 700px;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to bottom, rgba(26, 23, 20, 0.2) 0%, rgba(26, 23, 20, 0.55) 100%),
+        url('https://images.unsplash.com/photo-1519741497674-611481863552?w=1800&q=85') center/cover no-repeat;
+      transform: scale(1.05);
+      animation: heroZoom 14s ease-out forwards;
+    }
+
+    @keyframes heroZoom {
+      from {
+        transform: scale(1.1);
+      }
+
+      to {
+        transform: scale(1.0);
+      }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 0 80px 80px;
+      max-width: 860px;
+      animation: heroFadeUp 1.4s ease 0.4s both;
+    }
+
+    @keyframes heroFadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero-eyebrow {
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      width: 40px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.5rem, 7vw, 6.5rem);
+      font-weight: 300;
+      line-height: 1.05;
+      color: var(--ivory);
+      margin-bottom: 28px;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+
+    .hero-subtitle {
+      font-size: 0.9rem;
+      letter-spacing: 0.06em;
+      color: rgba(250, 247, 242, 0.78);
+      line-height: 1.8;
+      max-width: 460px;
+      margin-bottom: 44px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      padding: 14px 38px;
+      background: var(--gold);
+      color: var(--charcoal);
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.3s;
+      display: inline-block;
+    }
+
+    .btn-primary:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+    }
+
+    .btn-ghost {
+      padding: 14px 38px;
+      border: 1px solid rgba(250, 247, 242, 0.45);
+      color: var(--ivory);
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: all 0.3s;
+      display: inline-block;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--gold);
+      color: var(--gold-light);
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 40px;
+      right: 60px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      color: rgba(250, 247, 242, 0.5);
+      font-size: 0.62rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      animation: fadeIn 2s ease 1.5s both;
+    }
+
+    .hero-scroll-line {
+      width: 1px;
+      height: 50px;
+      background: linear-gradient(to bottom, rgba(196, 169, 106, 0.8), transparent);
+      animation: scrollPulse 2.5s ease-in-out infinite;
+    }
+
+    @keyframes scrollPulse {
+
+      0%,
+      100% {
+        opacity: 0.4;
+        transform: scaleY(1);
+      }
+
+      50% {
+        opacity: 1;
+        transform: scaleY(1.1);
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    /* Marquee strip */
+    .marquee-strip {
+      background: var(--bg-warm);
+      border-top: 1px solid rgba(196, 169, 106, 0.12);
+      border-bottom: 1px solid rgba(196, 169, 106, 0.12);
+      padding: 14px 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .marquee-track {
+      display: inline-flex;
+      gap: 0;
+      animation: marqueeScroll 30s linear infinite;
+    }
+
+    .marquee-item {
+      font-size: 0.68rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      padding: 0 28px;
+    }
+
+    .marquee-dot {
+      color: var(--blush);
+      margin: 0 4px;
+    }
+
+    @keyframes marqueeScroll {
+      from {
+        transform: translateX(0);
+      }
+
+      to {
+        transform: translateX(-50%);
+      }
+    }
+
+    /* Section base */
+    section {
+      padding: 120px 80px;
+    }
+
+    .section-eyebrow {
+      font-size: 0.68rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-eyebrow::before {
+      content: '';
+      width: 28px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.4rem, 4vw, 3.8rem);
+      font-weight: 300;
+      line-height: 1.15;
+      color: var(--text-light);
+    }
+
+    .section-title em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    /* About */
+    .about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 100px;
+      align-items: center;
+      background: var(--bg-dark);
+    }
+
+    .about-images {
+      position: relative;
+      height: 560px;
+    }
+
+    .about-img-main {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 72%;
+      height: 88%;
+      object-fit: cover;
+      filter: sepia(18%) brightness(0.75);
+    }
+
+    .about-img-accent {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 52%;
+      height: 52%;
+      object-fit: cover;
+      filter: sepia(18%) brightness(0.75);
+      border: 6px solid var(--bg-dark);
+    }
+
+    .about-badge {
+      position: absolute;
+      top: 50%;
+      left: 68%;
+      transform: translate(-50%, -50%);
+      width: 110px;
+      height: 110px;
+      background: var(--gold);
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      z-index: 10;
+    }
+
+    .about-badge-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem;
+      font-weight: 600;
+      color: var(--bg-darkest);
+      line-height: 1;
+    }
+
+    .about-badge-text {
+      font-size: 0.6rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--bg-darkest);
+    }
+
+    .about-text {
+      padding-left: 20px;
+    }
+
+    .about-text p {
+      font-size: 1rem;
+      line-height: 1.9;
+      color: var(--text-muted);
+      margin: 22px 0;
+    }
+
+    .about-signature {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-style: italic;
+      font-weight: 400;
+      color: var(--gold-light);
+      margin-top: 32px;
+      border-top: 1px solid rgba(196, 169, 106, 0.2);
+      padding-top: 20px;
+    }
+
+    /* Services */
+    .services {
+      background: var(--bg-mid);
+    }
+
+    .services-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 70px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px;
+    }
+
+    .service-card {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 3/4;
+      cursor: none;
+    }
+
+    .service-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      filter: sepia(15%) brightness(0.88);
+    }
+
+    .service-card:hover img {
+      transform: scale(1.08);
+      filter: sepia(5%) brightness(0.8);
+    }
+
+    .service-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(26, 23, 20, 0.9) 0%, rgba(26, 23, 20, 0.1) 55%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 30px 26px;
+    }
+
+    .service-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.85rem;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+      margin-bottom: 6px;
+      opacity: 0.7;
+    }
+
+    .service-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.7rem;
+      font-weight: 300;
+      color: var(--ivory);
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    .service-desc {
+      font-size: 0.78rem;
+      color: rgba(250, 247, 242, 0.65);
+      line-height: 1.6;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.5s ease, opacity 0.5s ease;
+      opacity: 0;
+    }
+
+    .service-card:hover .service-desc {
+      max-height: 100px;
+      opacity: 1;
+    }
+
+    .service-arrow {
+      margin-top: 14px;
+      font-size: 0.66rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      opacity: 0;
+      transition: opacity 0.4s ease 0.1s;
+    }
+
+    .service-card:hover .service-arrow {
+      opacity: 1;
+    }
+
+    /* Portfolio */
+    .portfolio {
+      background: var(--bg-darkest);
+      padding: 120px 80px;
+    }
+
+    .portfolio .section-title {
+      color: var(--text-light);
+    }
+
+    .portfolio .section-eyebrow {
+      color: var(--gold);
+    }
+
+    .portfolio .section-eyebrow::before {
+      background: var(--gold);
+    }
+
+    .portfolio-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 60px;
+    }
+
+    .portfolio-filters {
+      display: flex;
+      gap: 28px;
+    }
+
+    .filter-btn {
+      font-size: 0.7rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(250, 247, 242, 0.45);
+      background: none;
+      border: none;
+      cursor: none;
+      transition: color 0.3s;
+      padding: 4px 0;
+      position: relative;
+    }
+
+    .filter-btn::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 100%;
+      height: 1px;
+      background: var(--gold);
+      transition: right 0.3s ease;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      color: var(--gold);
+    }
+
+    .filter-btn.active::after,
+    .filter-btn:hover::after {
+      right: 0;
+    }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-template-rows: 280px 280px;
+      gap: 4px;
+    }
+
+    .p-item {
+      overflow: hidden;
+      position: relative;
+    }
+
+    .p-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94), filter 0.5s;
+      filter: sepia(18%) brightness(0.82);
+    }
+
+    .p-item:hover img {
+      transform: scale(1.06);
+      filter: sepia(5%) brightness(0.95);
+    }
+
+    .p-item:nth-child(1) {
+      grid-column: span 5;
+    }
+
+    .p-item:nth-child(2) {
+      grid-column: span 4;
+    }
+
+    .p-item:nth-child(3) {
+      grid-column: span 3;
+    }
+
+    .p-item:nth-child(4) {
+      grid-column: span 3;
+    }
+
+    .p-item:nth-child(5) {
+      grid-column: span 5;
+    }
+
+    .p-item:nth-child(6) {
+      grid-column: span 4;
+    }
+
+    .p-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(26, 23, 20, 0);
+      transition: background 0.4s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .p-item:hover .p-overlay {
+      background: rgba(26, 23, 20, 0.35);
+    }
+
+    .p-label {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      font-style: italic;
+      color: var(--ivory);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      letter-spacing: 0.05em;
+    }
+
+    .p-item:hover .p-label {
+      opacity: 1;
+    }
+
+    .portfolio-link {
+      display: flex;
+      justify-content: center;
+      margin-top: 60px;
+    }
+
+    .btn-outline-light {
+      padding: 14px 44px;
+      border: 1px solid rgba(196, 169, 106, 0.45);
+      color: var(--gold-light);
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+
+    .btn-outline-light:hover {
+      border-color: var(--gold);
+      background: var(--gold);
+      color: var(--charcoal);
+    }
+
+    /* Process */
+    .process {
+      background: var(--bg-dark);
+      text-align: center;
+    }
+
+    .process .section-eyebrow {
+      justify-content: center;
+    }
+
+    .process .section-eyebrow::before {
+      display: none;
+    }
+
+    .process-title {
+      text-align: center;
+      margin-bottom: 80px;
+    }
+
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      position: relative;
+      margin-top: 60px;
+    }
+
+    .process-steps::before {
+      content: '';
+      position: absolute;
+      top: 36px;
+      left: 12.5%;
+      right: 12.5%;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold), var(--gold), transparent);
+      opacity: 0.3;
+    }
+
+    .process-step {
+      padding: 0 30px;
+      position: relative;
+    }
+
+    .step-circle {
+      width: 72px;
+      height: 72px;
+      border: 1px solid var(--gold-dim);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 28px;
+      background: var(--bg-dark);
+      position: relative;
+      z-index: 1;
+      transition: background 0.3s, border-color 0.3s;
+    }
+
+    .step-circle:hover,
+    .process-step:hover .step-circle {
+      background: var(--gold);
+      border-color: var(--gold);
+    }
+
+    .step-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      color: var(--gold);
+      font-weight: 300;
+      transition: color 0.3s;
+    }
+
+    .process-step:hover .step-num {
+      color: var(--bg-darkest);
+    }
+
+    .step-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-weight: 400;
+      color: var(--gold-light);
+      margin-bottom: 12px;
+    }
+
+    .step-desc {
+      font-size: 0.82rem;
+      line-height: 1.8;
+      color: var(--text-muted);
+    }
+
+    /* Testimonials */
+    .testimonials {
+      background: var(--bg-mid);
+    }
+
+    .testimonials-inner {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .testimonials-left {
+      position: sticky;
+      top: 120px;
+    }
+
+    .testimonials-left p {
+      margin-top: 22px;
+      font-size: 0.88rem;
+      line-height: 1.8;
+      color: var(--text-muted);
+    }
+
+    .testimonials-right {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .testi-card {
+      background: var(--bg-warm);
+      padding: 40px 42px;
+      border-left: 3px solid transparent;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+
+    .testi-card:hover {
+      border-left-color: var(--gold);
+      transform: translateX(6px);
+    }
+
+    .testi-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.12rem;
+      font-style: italic;
+      font-weight: 300;
+      line-height: 1.75;
+      color: var(--text-light);
+      margin-bottom: 24px;
+    }
+
+    .testi-quote::before {
+      content: '\201C';
+      font-size: 2.5rem;
+      color: var(--gold);
+      line-height: 0;
+      vertical-align: -0.5rem;
+      margin-right: 4px;
+    }
+
+    .testi-author {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .testi-avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      object-fit: cover;
+      filter: sepia(20%) brightness(0.85);
+    }
+
+    .testi-name {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--gold-light);
+      letter-spacing: 0.06em;
+    }
+
+    .testi-event {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+    }
+
+    .testi-stars {
+      color: var(--gold);
+      font-size: 0.75rem;
+      margin-bottom: 4px;
+    }
+
+    /* Stats */
+    .stats {
+      background: var(--bg-warm);
+      padding: 80px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      text-align: center;
+    }
+
+    .stat-item {
+      padding: 40px 20px;
+      border-right: 1px solid rgba(196, 169, 106, 0.2);
+    }
+
+    .stat-item:last-child {
+      border-right: none;
+    }
+
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.8rem;
+      font-weight: 300;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .stat-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    /* CTA */
+    .cta-section {
+      background: var(--bg-dark);
+      padding: 150px 80px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .cta-text .section-title {
+      margin-bottom: 22px;
+    }
+
+    .cta-text p {
+      font-size: 0.92rem;
+      line-height: 1.9;
+      color: var(--text-muted);
+      margin-bottom: 36px;
+    }
+
+    .cta-contact {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .contact-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .contact-field label {
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+
+    .contact-field input,
+    .contact-field select,
+    .contact-field textarea {
+      background: var(--bg-warm);
+      border: 1px solid rgba(196, 169, 106, 0.12);
+      padding: 14px 18px;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.88rem;
+      color: var(--text-light);
+      outline: none;
+      transition: border-color 0.3s;
+      width: 100%;
+      resize: none;
+    }
+
+    .contact-field select option {
+      background: var(--bg-warm);
+      color: var(--text-light);
+    }
+
+    .contact-field input:focus,
+    .contact-field select:focus,
+    .contact-field textarea:focus {
+      border-color: var(--gold);
+    }
+
+    .contact-field input::placeholder,
+    .contact-field textarea::placeholder {
+      color: var(--text-dim);
+    }
+
+    .contact-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3px;
+    }
+
+    .contact-submit {
+      margin-top: 10px;
+      padding: 16px 48px;
+      background: var(--gold);
+      color: var(--bg-darkest);
+      font-family: 'Jost', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-weight: 500;
+      border: none;
+      cursor: none;
+      transition: all 0.3s;
+      align-self: start;
+      width: 100%;
+    }
+
+    .contact-submit:hover {
+      background: var(--gold-light);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--bg-darkest);
+      padding: 80px 80px 40px;
+      border-top: 1px solid rgba(196, 169, 106, 0.1);
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1.5fr;
+      gap: 60px;
+      padding-bottom: 60px;
+      border-bottom: 1px solid rgba(196, 169, 106, 0.12);
+    }
+
+    .footer-brand-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 300;
+      color: var(--ivory);
+      letter-spacing: 0.1em;
+      margin-bottom: 18px;
+    }
+
+    .footer-brand-desc {
+      font-size: 0.82rem;
+      line-height: 1.8;
+      color: rgba(250, 247, 242, 0.45);
+      max-width: 280px;
+    }
+
+    .footer-socials {
+      display: flex;
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .social-link {
+      width: 36px;
+      height: 36px;
+      border: 1px solid rgba(196, 169, 106, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(250, 247, 242, 0.5);
+      font-size: 0.72rem;
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+
+    .social-link:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: rgba(196, 169, 106, 0.08);
+    }
+
+    .footer-col-title {
+      font-size: 0.68rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 24px;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .footer-links a {
+      font-size: 0.84rem;
+      color: rgba(250, 247, 242, 0.5);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .footer-links a:hover {
+      color: var(--gold-light);
+    }
+
+    .footer-contact-item {
+      margin-bottom: 14px;
+      font-size: 0.84rem;
+      color: rgba(250, 247, 242, 0.5);
+      line-height: 1.6;
+    }
+
+    .footer-contact-item span {
+      color: var(--gold);
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 30px;
+    }
+
+    .footer-copy {
+      font-size: 0.75rem;
+      color: rgba(250, 247, 242, 0.3);
+      letter-spacing: 0.06em;
+    }
+
+    .footer-legal {
+      display: flex;
+      gap: 28px;
+    }
+
+    .footer-legal a {
+      font-size: 0.72rem;
+      color: rgba(250, 247, 242, 0.3);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .footer-legal a:hover {
+      color: var(--gold);
+    }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 {
+      transition-delay: 0.1s;
+    }
+
+    .reveal-delay-2 {
+      transition-delay: 0.2s;
+    }
+
+    .reveal-delay-3 {
+      transition-delay: 0.3s;
+    }
+
+    .reveal-delay-4 {
+      transition-delay: 0.4s;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 1100px) {
+      section {
+        padding: 90px 50px;
+      }
+
+      nav,
+      nav.scrolled {
+        padding: 24px 50px;
+      }
+
+      .hero-content {
+        padding: 0 50px 70px;
+      }
+
+      .about {
+        grid-template-columns: 1fr;
+        gap: 60px;
+      }
+
+      .about-images {
+        height: 380px;
+      }
+
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .portfolio-grid {
+        grid-template-columns: repeat(6, 1fr);
+        grid-template-rows: repeat(4, 200px);
+      }
+
+      .p-item:nth-child(1) {
+        grid-column: span 3;
+      }
+
+      .p-item:nth-child(2) {
+        grid-column: span 3;
+      }
+
+      .p-item:nth-child(3) {
+        grid-column: span 2;
+      }
+
+      .p-item:nth-child(4) {
+        grid-column: span 2;
+      }
+
+      .p-item:nth-child(5) {
+        grid-column: span 2;
+      }
+
+      .p-item:nth-child(6) {
+        grid-column: span 4;
+      }
+
+      .process-steps {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .process-steps::before {
+        display: none;
+      }
+
+      .testimonials-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .cta-section {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Cursor -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- Nav -->
+  <nav id="mainNav">
+    <a href="#" class="nav-logo">JJ Creation</a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#portfolio">Portfolio</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#testimonials">Stories</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta">Book a Date</a>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow"></p>
+      <h1 class="hero-title">Your Love,<br /><em>Beautifully</em><br />Preserved</h1>
+      <p class="hero-subtitle">We craft timeless visual stories — from intimate pre-wedding sessions to grand
+        celebrations and every milestone in between.</p>
+      <div class="hero-actions">
+        <a href="#portfolio" class="btn-primary">View Our Work</a>
+        <a href="#contact" class="btn-ghost">Book a Consultation</a>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <div class="hero-scroll-line"></div>
+      Scroll
+    </div>
+  </section>
+
+  <!-- Marquee -->
+  <div class="marquee-strip">
+    <div class="marquee-track" id="marqueeTrack">
+      <span class="marquee-item">Wedding Photography <span class="marquee-dot">✦</span></span>
+      <span class="marquee-item">Pre-Wedding Shoots <span class="marquee-dot">✦</span></span>
+      <span class="marquee-item">Cinematic Videography <span class="marquee-dot">✦</span></span>
+      <span class="marquee-item">Corporate Events <span class="marquee-dot">✦</span></span>
+      <span class="marquee-item">Birthday Celebrations <span class="marquee-dot">✦</span></span>
+      <span class="marquee-item">Engagement Sessions <span class="marquee-dot">✦</span></span>
+      <span class="marquee-item">Anniversary Films <span class="marquee-dot">✦</span></span>
+      <span class="marquee-item">Destination Weddings <span class="marquee-dot">✦</span></span>
+      <span class="marquee-item">Wedding Photography <span class="marquee-dot">✦</span></span>
+      <span class="marquee-item">Pre-Wedding Shoots <span class="marquee-dot">✦</span></span>
+      <span class="marquee-item">Cinematic Videography <span class="marquee-dot">✦</span></span>
+      <span class="marquee-item">Corporate Events <span class="marquee-dot">✦</span></span>
+      <span class="marquee-item">Birthday Celebrations <span class="marquee-dot">✦</span></span>
+      <span class="marquee-item">Engagement Sessions <span class="marquee-dot">✦</span></span>
+      <span class="marquee-item">Anniversary Films <span class="marquee-dot">✦</span></span>
+      <span class="marquee-item">Destination Weddings <span class="marquee-dot">✦</span></span>
+    </div>
+  </div>
+
+  <!-- About -->
+  <section class="about" id="about">
+    <div class="about-images reveal">
+      <img class="about-img-main" src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=800&q=80"
+        alt="Couple portrait" />
+      <img class="about-img-accent" src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=500&q=80"
+        alt="Wedding detail" />
+      <div class="about-badge">
+        <span class="about-badge-num">12+</span>
+        <span class="about-badge-text">Years<br />of Art</span>
+      </div>
+    </div>
+    <div class="about-text">
+      <p class="section-eyebrow reveal">Our Story</p>
+      <h2 class="section-title reveal">We Don't Just<br /><em>Capture</em> Moments</h2>
+      <p class="reveal">Our journey began with a simple belief — that the most precious moments of life are not just to
+        be captured, but to be cherished forever as memories filled with emotion and meaning. With the blessings of Lord
+        Jagannath, we started this work with sincerity, dedication, and love for people and their stories.</p>
+      <p class="reveal">Based in Baripada, we have been fortunate to be a part of many beautiful occasions across City —
+        from grand celebrations to small, heartfelt gatherings. For us, every photograph is not just an image, but a
+        memory connected to a family, a tradition, and a moment that can never come again.</p>
+      <p class="reveal">With the blessings of Lord Jagannath, we hope to be a small part of your happiness and preserve
+        your most beautiful moments for a lifetime.</p>
+      <div class="about-signature reveal">Biswanath Mishra</div>
+
+    </div>
+  </section>
+  <!-- Services -->
+  <section class="services" id="services">
+    <div class="services-header">
+      <div>
+        <p class="section-eyebrow reveal">What We Offer</p>
+        <h2 class="section-title reveal">Crafted for <em>Every</em><br />Occasion</h2>
+      </div>
+      <a href="#contact" class="btn-primary reveal">View All Packages</a>
+    </div>
+    <div class="services-grid reveal">
+      <div class="service-card">
+        <img src="https://images.unsplash.com/photo-1606800052052-a08af7148866?w=600&q=80" alt="Wedding Photography" />
+        <div class="service-overlay">
+          <span class="service-num">01</span>
+          <h3 class="service-name">Wedding<br />Photography</h3>
+          <p class="service-desc">Full-day coverage capturing every stolen glance, embrace, and joyful tear with
+            timeless elegance.</p>
+          <span class="service-arrow">Explore →</span>
+        </div>
+      </div>
+      <div class="service-card">
+        <img src="https://images.unsplash.com/photo-1587271407850-8d438ca9fdf2?w=600&q=80" alt="Pre-Wedding" />
+        <div class="service-overlay">
+          <span class="service-num">02</span>
+          <h3 class="service-name">Pre-Wedding<br />Sessions</h3>
+          <p class="service-desc">Dreamy, cinematic sessions in locations that reflect your love story — local or
+            destination.</p>
+          <span class="service-arrow">Explore →</span>
+        </div>
+      </div>
+      <div class="service-card">
+        <img src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=600&q=80" alt="Videography" />
+        <div class="service-overlay">
+          <span class="service-num">03</span>
+          <h3 class="service-name">Cinematic<br />Films</h3>
+          <p class="service-desc">Feature-quality wedding films with ambient audio, seamless editing, and emotional
+            storytelling.</p>
+          <span class="service-arrow">Explore →</span>
+        </div>
+      </div>
+      <div class="service-card">
+        <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=600&q=80" alt="Events" />
+        <div class="service-overlay">
+          <span class="service-num">04</span>
+          <h3 class="service-name">Events &<br />Celebrations</h3>
+          <p class="service-desc">Birthdays, anniversaries, sangeet, corporate galas — we bring our full artistry to
+            every milestone.</p>
+          <span class="service-arrow">Explore →</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Portfolio -->
+  <section class="portfolio" id="portfolio">
+    <div class="portfolio-header">
+      <div>
+        <p class="section-eyebrow">Selected Work</p>
+        <h2 class="section-title">Stories We've <em>Told</em></h2>
+      </div>
+      <div class="portfolio-filters">
+        <button class="filter-btn active">All</button>
+        <button class="filter-btn">Weddings</button>
+        <button class="filter-btn">Pre-Wedding</button>
+        <button class="filter-btn">Events</button>
+      </div>
+    </div>
+    <div class="portfolio-grid reveal">
+      <div class="p-item"><img src="JJC_0732.jpg" alt="Wedding" />
+        <div class="p-overlay"><span class="p-label">Sanjana & Hrusikesh</span></div>
+      </div>
+      <div class="p-item"><img src="https://images.unsplash.com/photo-1469371670807-013ccf25f16a?w=700&q=80"
+          alt="Pre-wedding" />
+        <div class="p-overlay"><span class="p-label">Aditi & Rohan</span></div>
+      </div>
+      <div class="p-item"><img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=500&q=80"
+          alt="Ceremony" />
+        <div class="p-overlay"><span class="p-label">Heritage Palace</span></div>
+      </div>
+      <div class="p-item"><img src="https://images.unsplash.com/photo-1591604021695-0c69b7c05981?w=500&q=80"
+          alt="Reception" />
+        <div class="p-overlay"><span class="p-label">The Mehta Gala</span></div>
+      </div>
+      <div class="p-item"><img src="https://images.unsplash.com/photo-1606800052052-a08af7148866?w=700&q=80"
+          alt="Wedding 2" />
+        <div class="p-overlay"><span class="p-label">Sunlit Ceremony</span></div>
+      </div>
+      <div class="p-item"><img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=700&q=80"
+          alt="Couple" />
+        <div class="p-overlay"><span class="p-label">Priya & Dev</span></div>
+      </div>
+    </div>
+    <div class="portfolio-link reveal">
+      <a href="#" class="btn-outline-light">View Full Portfolio</a>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section class="process" id="process">
+    <div class="process-title">
+      <p class="section-eyebrow">How It Works</p>
+      <h2 class="section-title">Simple,<br /><em>Seamless</em> Experience</h2>
+    </div>
+    <div class="process-steps">
+      <div class="process-step reveal reveal-delay-1">
+        <div class="step-circle"><span class="step-num">01</span></div>
+        <h3 class="step-title">Discovery Call</h3>
+        <p class="step-desc">We begin with a warm conversation to understand your vision, style preferences, and the
+          story you want to tell.</p>
+      </div>
+      <div class="process-step reveal reveal-delay-2">
+        <div class="step-circle"><span class="step-num">02</span></div>
+        <h3 class="step-title">Custom Proposal</h3>
+        <p class="step-desc">We craft a tailored package — photography, film, or both — designed specifically around
+          your event and budget.</p>
+      </div>
+      <div class="process-step reveal reveal-delay-3">
+        <div class="step-circle"><span class="step-num">03</span></div>
+        <h3 class="step-title">The Day Itself</h3>
+        <p class="step-desc">Our unobtrusive team documents your day with precision and warmth, so you can live every
+          moment fully.</p>
+      </div>
+      <div class="process-step reveal reveal-delay-4">
+        <div class="step-circle"><span class="step-num">04</span></div>
+        <h3 class="step-title">The Delivery</h3>
+        <p class="step-desc">Beautifully edited photos and films delivered through a private gallery — your memories,
+          always accessible.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <div class="stats">
+    <div class="stats-grid">
+      <div class="stat-item reveal">
+        <div class="stat-num">850+</div>
+        <div class="stat-label">Weddings Shot</div>
+      </div>
+      <div class="stat-item reveal reveal-delay-1">
+        <div class="stat-num">12</div>
+        <div class="stat-label">Years of Craft</div>
+      </div>
+      <div class="stat-item reveal reveal-delay-2">
+        <div class="stat-num">18</div>
+        <div class="stat-label">Cities Covered</div>
+      </div>
+      <div class="stat-item reveal reveal-delay-3">
+        <div class="stat-num">99%</div>
+        <div class="stat-label">Client Happiness</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Testimonials -->
+  <section class="testimonials" id="testimonials">
+    <div class="testimonials-inner">
+      <div class="testimonials-left">
+        <p class="section-eyebrow reveal">Testimonials</p>
+        <h2 class="section-title reveal">Words From <em>Our Couples</em></h2>
+        <p class="reveal">Every review is a reminder of why we do what we do — not just capturing images, but preserving
+          feelings that last a lifetime.</p>
+      </div>
+      <div class="testimonials-right">
+        <div class="testi-card reveal">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-quote">We had a really good experience. The team was very patient and captured all the
+            important moments beautifully. The photos felt natural and not forced, which we really appreciated.</p>
+          <div class="testi-author">
+            <img class="testi-avatar" src="" alt="" />
+            <div>
+              <div class="testi-stars">★★★★★</div>
+              <div class="testi-name">Sanjana & Hrusikesh</div>
+              <div class="testi-event">End-to-end wedding coverage — Baripada, 2026</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card reveal reveal-delay-1">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-quote">Our pre-wedding shoot was absolutely magical. Arjun has an incredible eye for light and
+            emotion. We couldn't stop looking at the photos all week.</p>
+          <div class="testi-author">
+            <img class="testi-avatar"
+              src="https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?w=100&h=100&fit=crop&q=80" alt="Anya" />
+            <div>
+              <div class="testi-stars">★★★★★</div>
+              <div class="testi-name">Ananya & Rahul Sahoo</div>
+              <div class="testi-event">Pre-Wedding — Baripada, 2026</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card reveal reveal-delay-2">
+          <p class="testi-quote">We hired them for our company's annual gala and the results were stunning.
+            Professional, punctual, and incredibly talented. Will absolutely book again.</p>
+          <div class="testi-author">
+            <img class="testi-avatar"
+              src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&q=80" alt="Ravi" />
+            <div>
+              <div class="testi-stars">★★★★★</div>
+              <div class="testi-name">Ravi Dutta</div>
+              <div class="testi-event">Corporate Event — Kolkata, 2025</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA / Contact -->
+  <section class="cta-section" id="contact">
+    <div class="cta-text">
+      <p class="section-eyebrow reveal">Let's Create Together</p>
+      <h2 class="section-title reveal">Your Day<br />Deserves <em>the Best</em></h2>
+      <p class="reveal">Whether you're planning a grand wedding, an intimate pre-wedding shoot, or a milestone event —
+        we'd love to be part of your story. Dates fill up fast, so reach out early.</p>
+      <div class="reveal" style="display:flex;gap:30px;margin-top:10px;">
+        <div>
+          <div
+            style="font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:5px;">
+            Call Us</div>
+          <div style="font-size:0.92rem;color:var(--gold-light);">+91 8249439576</div>
+        </div>
+        <div>
+          <div
+            style="font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:5px;">
+            Email</div>
+          <div style="font-size:0.92rem;color:var(--gold-light);">workforjjcreation@gmail.com</div>
+        </div>
+      </div>
+    </div>
+    <!-- Toast notification -->
+    <div id="formToast" style="
+    position:fixed;bottom:40px;right:40px;z-index:9999;
+    background:#1a1612;border:1px solid rgba(196,169,106,0.3);
+    padding:18px 28px;max-width:360px;
+    font-size:0.85rem;line-height:1.6;color:#e8e0d5;
+    transform:translateY(20px);opacity:0;
+    transition:all 0.4s ease;pointer-events:none;
+  "></div>
+
+    <form class="cta-contact reveal" id="contactForm" novalidate>
+      <div class="contact-row">
+        <div class="contact-field">
+          <label for="cf-name">Your Name</label>
+          <input id="cf-name" name="name" type="text" placeholder="e.g. Jyoti Prakash Mishra" required />
+        </div>
+        <div class="contact-field">
+          <label for="cf-phone">Phone Number</label>
+          <input id="cf-phone" name="phone" type="tel" placeholder="+91 98xxx xxxxx" required />
+        </div>
+      </div>
+      <div class="contact-field">
+        <label for="cf-email">Email Address</label>
+        <input id="cf-email" name="email" type="email" placeholder="e.g. you@example.com" required />
+      </div>
+      <div class="contact-row">
+        <div class="contact-field">
+          <label for="cf-event">Event Type</label>
+          <select id="cf-event" name="event_type">
+            <option value="Wedding Photography">Wedding Photography</option>
+            <option value="Pre-Wedding Session">Pre-Wedding Session</option>
+            <option value="Cinematic Film">Cinematic Film</option>
+            <option value="Corporate / Event">Corporate / Event</option>
+            <option value="Anniversary / Birthday">Anniversary / Birthday</option>
+          </select>
+        </div>
+        <div class="contact-field">
+          <label for="cf-date">Event Date</label>
+          <input id="cf-date" name="event_date" type="date" />
+        </div>
+      </div>
+      <div class="contact-field">
+        <label for="cf-msg">Tell us about your vision</label>
+        <textarea id="cf-msg" name="message" rows="4"
+          placeholder="Share your dream, venue, vibe, or anything that inspires you..."></textarea>
+      </div>
+      <button class="contact-submit" id="submitBtn" type="submit">Send Enquiry</button>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand-name">JJ Creation &amp; Co.</div>
+        <p class="footer-brand-desc">Baripada-based photography & film studio specialising in weddings, pre-wedding
+          sessions, and milestone events across India and beyond.</p>
+        <div class="footer-socials">
+          <a class="social-link"
+            href="https://www.instagram.com/j.jcreations._?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==">IG</a>
+          <a class="social-link" href="https://youtube.com/@j.jcreations-2005?si=ui0X_18SzIabl3-M">YT</a>
+          <a class="social-link" href="https://www.facebook.com/share/18KGkaSV9x/">FB</a>
+          <a class="social-link" href="#">PI</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Navigate</div>
+        <ul class="footer-links">
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#portfolio">Portfolio</a></li>
+          <li><a href="#process">Our Process</a></li>
+          <li><a href="#testimonials">Stories</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Services</div>
+        <ul class="footer-links">
+          <li><a href="#">Wedding Photography</a></li>
+          <li><a href="#">Pre-Wedding Shoots</a></li>
+          <li><a href="#">Wedding Films</a></li>
+          <li><a href="#">Corporate Events</a></li>
+          <li><a href="#">Destination Weddings</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Contact</div>
+        <div class="footer-contact-item"><span>Studio</span>At Post Ward No.13, Near District Labour office, Palbani,
+          Baripada, Mayurbhanj.</div>
+        <div class="footer-contact-item"><span>Phone</span>+91 8249439576</div>
+        <div class="footer-contact-item"><span>Email</span>workforjjcreation@gmail.com</div>
+        <div class="footer-contact-item"><span>Hours</span>Mon – Sun, 9am – 9pm</div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2026 JJ Creation . All rights reserved.</p>
+      <div class="footer-legal">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Cookie Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Custom cursor
+    const cursor = document.getElementById('cursor');
+    const cursorRing = document.getElementById('cursorRing');
+    let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
+
+    document.addEventListener('mousemove', e => {
+      mouseX = e.clientX; mouseY = e.clientY;
+      cursor.style.left = mouseX + 'px';
+      cursor.style.top = mouseY + 'px';
+    });
+
+    function animateRing() {
+      ringX += (mouseX - ringX) * 0.1;
+      ringY += (mouseY - ringY) * 0.1;
+      cursorRing.style.left = ringX + 'px';
+      cursorRing.style.top = ringY + 'px';
+      requestAnimationFrame(animateRing);
+    }
+    animateRing();
+
+    document.querySelectorAll('a, button').forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        cursor.style.width = '18px'; cursor.style.height = '18px';
+        cursorRing.style.width = '52px'; cursorRing.style.height = '52px';
+        cursorRing.style.opacity = '0.3';
+      });
+      el.addEventListener('mouseleave', () => {
+        cursor.style.width = '10px'; cursor.style.height = '10px';
+        cursorRing.style.width = '36px'; cursorRing.style.height = '36px';
+        cursorRing.style.opacity = '0.6';
+      });
+    });
+
+    // Sticky nav
+    const nav = document.getElementById('mainNav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => revealObserver.observe(el));
+
+    // Portfolio filter tabs (visual only)
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+
+    // Contact form — submit to Flask backend
+    const contactForm = document.getElementById('contactForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const toast = document.getElementById('formToast');
+
+    function showToast(msg, isError = false) {
+      toast.textContent = msg;
+      toast.style.borderColor = isError ? 'rgba(200,80,80,0.4)' : 'rgba(196,169,106,0.4)';
+      toast.style.color = isError ? '#e8a0a0' : '#e8d5a3';
+      toast.style.opacity = '1';
+      toast.style.transform = 'translateY(0)';
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(20px)';
+      }, 5000);
+    }
+
+    contactForm.addEventListener('submit', async function (e) {
+      e.preventDefault();
+
+      const data = {
+        name: document.getElementById('cf-name').value.trim(),
+        phone: document.getElementById('cf-phone').value.trim(),
+        email: document.getElementById('cf-email').value.trim(),
+        event_type: document.getElementById('cf-event').value,
+        event_date: document.getElementById('cf-date').value,
+        message: document.getElementById('cf-msg').value.trim(),
+      };
+
+      // Basic client-side validation
+      if (!data.name || !data.phone || !data.email) {
+        showToast('Please fill in your name, phone, and email.', true);
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending…';
+
+      try {
+        const res = await fetch('/api/enquiry', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data),
+        });
+        const json = await res.json();
+
+        if (res.ok && json.success) {
+          submitBtn.textContent = 'Sent ✦';
+          submitBtn.style.background = 'var(--sage)';
+          contactForm.reset();
+          showToast("✦ Enquiry received! We'll be in touch within 24 hours.");
+          setTimeout(() => {
+            submitBtn.textContent = 'Send Enquiry';
+            submitBtn.style.background = '';
+            submitBtn.disabled = false;
+          }, 4000);
+        } else {
+          const errMsg = json.errors
+            ? Object.values(json.errors).join(' ')
+            : (json.message || 'Something went wrong. Please try again.');
+          showToast(errMsg, true);
+          submitBtn.textContent = 'Send Enquiry';
+          submitBtn.disabled = false;
+        }
+      } catch (err) {
+        showToast('Network error. Please check your connection.', true);
+        submitBtn.textContent = 'Send Enquiry';
+        submitBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+
+</html>
